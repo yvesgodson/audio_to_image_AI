@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio vers Image - Convertisseur IA</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Audio vers Image </h1>
+            <p>Convertissez vos enregistrements audio en images créatives avec l'IA</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-options">
+
+                    <div class="upload-card">
+                        <div class="card-header">
+                            <h2>Enregistrement Direct</h2>
+                        </div>
+                        <div class="card-body">
+                            <button id="recordBtn" class="btn btn-record">
+                                <span class="btn-text">Commencer l'enregistrement</span>
+                            </button>
+                            <div id="recordingStatus" class="status hidden">
+                                <span class="recording-indicator"></span>
+                                <span>Enregistrement en cours...</span>
+                            </div>
+                            <audio id="audioPreview" controls class="audio-preview hidden"></audio>
+                        </div>
+                    </div>
+
+
+                    <div class="upload-card">
+                        <div class="card-header">
+                            <h2>Charger un fichier</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="audioFile" accept="audio/*" class="file-input">
+                                <label for="audioFile" class="file-label">
+                                    <span>Choisir un fichier audio</span>
+                                    <small>MP3, WAV, M4A, OGG ...</small>
+                                </label>
+                            </div>
+                            <div id="fileName" class="file-name hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="convert-section">
+                    <button id="convertBtn" class="btn btn-convert" disabled>
+                        <span>Convertir en Image</span>
+                    </button>
+                </div>
+            </div>
+
+
+            <div id="progressSection" class="progress-section hidden">
+                <div class="progress-card">
+                    <h3>Traitement en cours...</h3>
+                    <div class="progress-steps">
+                        <div class="step" id="step1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Transcription audio</span>
+                            <div class="step-status"></div>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Génération d'image</span>
+                            <div class="step-status"></div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="resultSection" class="result-section hidden">
+                <div class="result-card">
+                    <h3> Résultat</h3>
+                    <div class="result-content">
+                        <div class="transcription-result">
+                            <h4>Transcription:</h4>
+                            <p id="transcriptionText"></p>
+                        </div>
+                        <div class="image-result">
+                            <h4>Image générée:</h4>
+                            <div class="image-container">
+                                <img id="generatedImage" alt="Image générée" class="generated-image">
+                                <div class="image-actions">
+                                    <button id="downloadBtn" class="btn btn-download">
+                                        Télécharger
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section d'erreur -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="error-card">
+                    <h3> Erreur</h3>
+                    <p id="errorMessage"></p>
+                    <button id="retryBtn" class="btn btn-retry">Réessayer</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="static\script.js"></script>
+</body>
+
+</html>
